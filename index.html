@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rupesh C — Dynamics 365 & Power Platform Developer</title>
+<style>
+  :root{
+    --bg: #0b1320;
+    --bg-raised: #111d30;
+    --bg-card: #14213a;
+    --navy: #152f5e;
+    --navy-bright: #2c5cb8;
+    --amber: #e0a64a;
+    --amber-soft: rgba(224,166,74,0.14);
+    --text-hi: #eef1f6;
+    --text-mid: #aebbd1;
+    --text-low: #6f7e98;
+    --line: #233252;
+    --mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--text-mid);
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 32px; }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(11,19,32,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{ display:flex; justify-content:space-between; align-items:center; height:64px; }
+  .logo{ font-weight:700; font-size:15px; color:var(--text-hi); letter-spacing:0.02em; }
+  .logo span{ color:var(--amber); }
+  .navlinks{ display:flex; gap:28px; font-size:13.5px; font-weight:500; }
+  .navlinks a{ color:var(--text-mid); transition:color .2s; }
+  .navlinks a:hover{ color:var(--amber); }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding:168px 0 96px;
+    position:relative;
+    border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(ellipse 800px 400px at 80% -10%, rgba(44,92,184,0.18), transparent 60%);
+  }
+  .eyebrow{
+    font-family:var(--mono); font-size:12.5px; color:var(--amber);
+    letter-spacing:0.12em; text-transform:uppercase; margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:''; width:7px; height:7px; border-radius:50%; background:var(--amber); box-shadow:0 0 0 3px var(--amber-soft); }
+  h1{
+    font-size:50px; font-weight:800; color:var(--text-hi); letter-spacing:-0.02em;
+    line-height:1.1; max-width:780px;
+  }
+  h1 em{ color:var(--navy-bright); font-style:normal; font-weight:800; }
+  .hero p.sub{
+    font-size:17px; color:var(--text-mid); max-width:600px; margin-top:22px;
+  }
+  .hero-meta{
+    display:flex; gap:28px; margin-top:36px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:13px; color:var(--text-low);
+  }
+  .hero-meta a:hover{ color:var(--amber); }
+  .hero-cta{ display:flex; gap:14px; margin-top:38px; }
+  .btn{
+    padding:12px 22px; border-radius:6px; font-size:13.5px; font-weight:600;
+    border:1px solid var(--line); transition:all .2s;
+  }
+  .btn.primary{ background:var(--amber); color:#1a1306; border-color:var(--amber); }
+  .btn.primary:hover{ background:#f0b65c; }
+  .btn.ghost:hover{ border-color:var(--navy-bright); color:var(--text-hi); }
+
+  /* ---------- SECTION LABELS ---------- */
+  section{ padding:88px 0; border-bottom:1px solid var(--line); }
+  .section-head{ margin-bottom:48px; }
+  .section-tag{
+    font-family:var(--mono); font-size:12px; color:var(--text-low);
+    letter-spacing:0.1em; text-transform:uppercase; margin-bottom:10px;
+  }
+  .section-title{ font-size:28px; font-weight:700; color:var(--text-hi); letter-spacing:-0.01em; }
+
+  /* ---------- ARCHITECTURE DIAGRAM (signature element) ---------- */
+  .diagram-card{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:10px;
+    padding:40px; overflow-x:auto;
+  }
+  .flow{
+    display:flex; align-items:center; gap:0; min-width:760px; justify-content:space-between;
+  }
+  .node{
+    flex:1; text-align:center; padding:18px 14px; border-radius:8px;
+    background:var(--bg-raised); border:1px solid var(--line);
+    position:relative; transition:border-color .3s, transform .3s;
+  }
+  .node:hover{ border-color:var(--navy-bright); transform:translateY(-3px); }
+  .node .nlabel{ font-size:13px; font-weight:600; color:var(--text-hi); margin-bottom:4px; }
+  .node .nsub{ font-family:var(--mono); font-size:10.5px; color:var(--text-low); }
+  .arrow{
+    flex:0 0 36px; height:2px; background:var(--line); position:relative;
+    margin:0 -1px;
+  }
+  .arrow::after{
+    content:''; position:absolute; right:0; top:-4px;
+    border:5px solid transparent; border-left-color:var(--navy-bright);
+  }
+  .flow .node:nth-child(1){ border-color:var(--amber); }
+  .flow .node:nth-child(1) .nlabel{ color:var(--amber); }
+  .pulse{
+    position:absolute; width:6px; height:6px; border-radius:50%; background:var(--amber);
+    top:50%; left:0; transform:translateY(-50%);
+    animation:travel 4.5s linear infinite;
+    box-shadow:0 0 8px 2px var(--amber-soft);
+  }
+  @keyframes travel{
+    0%{ left:2%; opacity:0; }
+    8%{ opacity:1; }
+    92%{ opacity:1; }
+    100%{ left:98%; opacity:0; }
+  }
+  .diagram-legend{
+    display:flex; gap:24px; margin-top:28px; flex-wrap:wrap;
+    font-family:var(--mono); font-size:11.5px; color:var(--text-low);
+  }
+  .diagram-legend span{ display:flex; align-items:center; gap:6px; }
+  .dot{ width:7px; height:7px; border-radius:50%; }
+
+  /* ---------- PROJECT CARDS ---------- */
+  .project{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:10px;
+    margin-bottom:18px; overflow:hidden; transition:border-color .3s;
+  }
+  .project:hover{ border-color:#2a3d63; }
+  .project-head{
+    padding:26px 28px; display:flex; justify-content:space-between; align-items:flex-start;
+    cursor:pointer; gap:20px;
+  }
+  .project-head .ph-left{ display:flex; gap:18px; align-items:flex-start; }
+  .project-tag{
+    font-family:var(--mono); font-size:10.5px; color:var(--amber);
+    background:var(--amber-soft); padding:4px 9px; border-radius:4px;
+    white-space:nowrap; margin-top:3px; letter-spacing:0.03em;
+  }
+  .project-title{ font-size:17px; font-weight:700; color:var(--text-hi); }
+  .project-role{ font-size:13px; color:var(--text-low); margin-top:3px; font-family:var(--mono); }
+  .project-toggle{
+    font-family:var(--mono); font-size:18px; color:var(--text-low); flex:0 0 auto;
+    transition:transform .3s; user-select:none;
+  }
+  .project.open .project-toggle{ transform:rotate(45deg); color:var(--amber); }
+  .project-body{
+    max-height:0; overflow:hidden; transition:max-height .35s ease;
+    padding:0 28px;
+  }
+  .project.open .project-body{ padding-bottom:28px; }
+  .pb-block{ margin-bottom:18px; }
+  .pb-label{
+    font-family:var(--mono); font-size:11px; color:var(--amber);
+    text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;
+  }
+  .pb-text{ font-size:14px; color:var(--text-mid); }
+  .pb-list{ list-style:none; }
+  .pb-list li{
+    font-size:14px; color:var(--text-mid); padding-left:18px; position:relative; margin-bottom:8px;
+  }
+  .pb-list li::before{
+    content:'→'; position:absolute; left:0; color:var(--navy-bright); font-weight:600;
+  }
+  .pb-stack{ display:flex; flex-wrap:wrap; gap:8px; }
+  .stack-chip{
+    font-family:var(--mono); font-size:11.5px; color:var(--text-mid);
+    background:var(--bg-raised); border:1px solid var(--line); padding:5px 10px; border-radius:5px;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  .skill-cat{
+    background:var(--bg-card); border:1px solid var(--line); border-radius:8px; padding:22px 24px;
+  }
+  .skill-cat h4{ font-size:13px; color:var(--amber); font-family:var(--mono); margin-bottom:14px; letter-spacing:0.04em; }
+  .skill-cat p{ font-size:13.5px; color:var(--text-mid); line-height:1.7; }
+
+  /* ---------- TIMELINE / EDUCATION ---------- */
+  .tl-item{ display:flex; gap:24px; padding-bottom:28px; position:relative; }
+  .tl-item::before{
+    content:''; position:absolute; left:5px; top:18px; bottom:0; width:1px; background:var(--line);
+  }
+  .tl-item:last-child::before{ display:none; }
+  .tl-dot{ width:11px; height:11px; border-radius:50%; background:var(--navy-bright); flex:0 0 auto; margin-top:5px; border:2px solid var(--bg); box-shadow:0 0 0 1px var(--navy-bright); }
+  .tl-title{ font-size:15px; font-weight:600; color:var(--text-hi); }
+  .tl-meta{ font-family:var(--mono); font-size:12px; color:var(--text-low); margin-top:2px; }
+  .tl-desc{ font-size:13.5px; color:var(--text-mid); margin-top:6px; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ padding:56px 0; text-align:center; }
+  footer .links{ display:flex; justify-content:center; gap:28px; margin-bottom:18px; font-size:13.5px; }
+  footer .links a{ color:var(--text-mid); transition:color .2s; }
+  footer .links a:hover{ color:var(--amber); }
+  footer .copy{ font-family:var(--mono); font-size:11.5px; color:var(--text-low); }
+
+  @media (max-width:720px){
+    h1{ font-size:34px; }
+    .skills-grid{ grid-template-columns:1fr; }
+    .navlinks{ display:none; }
+    .flow{ flex-direction:column; min-width:0; }
+    .arrow{ width:2px; height:24px; flex:0 0 24px; transform:rotate(90deg); margin:4px 0; }
+    .diagram-card{ overflow-x:visible; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .pulse{ animation:none; opacity:0; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">RUPESH C<span>.</span></div>
+    <div class="navlinks">
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Open to new opportunities</div>
+    <h1>I build the systems that move data <em>through</em> Dynamics 365 — not just on top of it.</h1>
+    <p class="sub">Dynamics 365 & Power Platform Developer with 6+ years across insurance, automotive, and asset management. I work in the layer between Dataverse, plugin pipelines, and the outside systems that depend on them.</p>
+    <div class="hero-meta">
+      <a href="mailto:rupeshchinthala028@gmail.com">rupeshchinthala028@gmail.com</a>
+      <a href="tel:+16238007939">+1 (623) 800-7939</a>
+      <span>United States</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn primary" href="mailto:rupeshchinthala028@gmail.com">Get in touch</a>
+      <a class="btn ghost" href="https://github.com/rupeshc-collab" target="_blank">View GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/c-rupesh/" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<section id="architecture">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">How the pieces fit together</div>
+      <div class="section-title">A typical solution I build, end to end</div>
+    </div>
+    <div class="diagram-card">
+      <div class="flow">
+        <div class="node"><div class="nlabel">Client App</div><div class="nsub">Model-Driven / Canvas</div></div>
+        <div class="arrow"><div class="pulse"></div></div>
+        <div class="node"><div class="nlabel">JavaScript</div><div class="nsub">FormContext · Xrm.WebApi</div></div>
+        <div class="arrow"><div class="pulse" style="animation-delay:1.1s"></div></div>
+        <div class="node"><div class="nlabel">Dataverse</div><div class="nsub">Tables · Security Roles</div></div>
+        <div class="arrow"><div class="pulse" style="animation-delay:2.2s"></div></div>
+        <div class="node"><div class="nlabel">C# Plug-ins</div><div class="nsub">Pre/Post · Sync/Async</div></div>
+        <div class="arrow"><div class="pulse" style="animation-delay:3.3s"></div></div>
+        <div class="node"><div class="nlabel">Azure Functions</div><div class="nsub">REST · External Systems</div></div>
+      </div>
+      <div class="diagram-legend">
+        <span><div class="dot" style="background:var(--amber)"></div>Entry point</span>
+        <span><div class="dot" style="background:var(--navy-bright)"></div>Data flow</span>
+        <span>Deployed via Azure DevOps CI/CD across Dev → QA → Production</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">Selected Experience</div>
+      <div class="section-title">Where I've shipped this</div>
+    </div>
+
+    <div class="project" id="proj-allspring">
+      <div class="project-head" onclick="toggleProject('proj-allspring')">
+        <div class="ph-left">
+          <span class="project-tag">ASSET MGMT</span>
+          <div>
+            <div class="project-title">Sonata Software <span style="color:var(--text-low); font-weight:500;">— Client: Allspring Global Investments</span></div>
+            <div class="project-role">Dynamics 365 CRM Developer / Power Platform Consultant · Feb 2025 – Present</div>
+          </div>
+        </div>
+        <div class="project-toggle">+</div>
+      </div>
+      <div class="project-body">
+        <div class="pb-block">
+          <div class="pb-label">Problem</div>
+          <p class="pb-text">Client-relationship and portfolio-tracking workflows for an asset management firm needed to be automated and synchronized across business and client-facing teams, with strict financial-data compliance controls.</p>
+        </div>
+        <div class="pb-block">
+          <div class="pb-label">What I built</div>
+          <ul class="pb-list">
+            <li>Model-Driven and Canvas Apps for client relationship management and portfolio tracking</li>
+            <li>Power Automate flows handling notifications, multi-stage approvals, and data sync, with error-handling scopes to cut flow failures</li>
+            <li>C# plug-ins across pre-validation, pre-operation, and post-operation stages for data validation and business logic</li>
+            <li>JavaScript/FormContext scripts for field visibility, client-side validation, and form-load performance</li>
+            <li>REST API and Azure Functions integrations with external portfolio and reporting systems</li>
+            <li>Role-based security (security roles, field-level security, business units) for compliance</li>
+            <li>Power BI dashboards for portfolio performance and client-relationship visibility</li>
+          </ul>
+        </div>
+        <div class="pb-block">
+          <div class="pb-label">Outcome</div>
+          <p class="pb-text">Reduced manual reporting overhead for business teams and tightened deployment discipline via Azure DevOps CI/CD with client-led UAT, minimizing disruption to client-facing operations.</p>
+        </div>
+        <div class="pb-block">
+          <div class="pb-label">Stack</div>
+          <div class="pb-stack">
+            <span class="stack-chip">Dynamics 365</span><span class="stack-chip">Power Apps</span><span class="stack-chip">Power Automate</span>
+            <span class="stack-chip">Dataverse</span><span class="stack-chip">C#</span><span class="stack-chip">JavaScript</span>
+            <span class="stack-chip">REST APIs</span><span class="stack-chip">Azure Functions</span><span class="stack-chip">Azure DevOps</span><span class="stack-chip">Power BI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project" id="proj-ford">
+      <div class="project-head" onclick="toggleProject('proj-ford')">
+        <div class="ph-left">
+          <span class="project-tag">AUTOMOTIVE</span>
+          <div>
+            <div class="project-title">Ford Motor Company</div>
+            <div class="project-role">Power Platform Developer / Dynamics 365 CRM Specialist · Jun 2024 – Jan 2025</div>
+          </div>
+        </div>
+        <div class="project-toggle">+</div>
+      </div>
+      <div class="project-body">
+        <div class="pb-block">
+          <div class="pb-label">Problem</div>
+          <p class="pb-text">Finance and customer-service teams needed streamlined internal data entry, tracking, and reporting workflows, plus reliable security-role governance across business-unit structures.</p>
+        </div>
+        <div class="pb-block">
+          <div class="pb-label">What I built</div>
+          <ul class="pb-list">
+            <li>Model-Driven Apps with form layout, view configuration, and business process flow design for customer service and finance</li>
+            <li>Canvas Apps using Power Fx formulas for internal data entry and reporting</li>
+            <li>Power Automate flows for notifications and multi-step approvals, with run-after logic to reduce duplicate executions</li>
+            <li>Dataverse tables, relationships, and columns matching finance and service data models</li>
+            <li>JavaScript/FormContext scripting for dynamic field requirements and UI behavior</li>
+            <li>Security roles aligned to business-unit structure for data governance</li>
+          </ul>
+        </div>
+        <div class="pb-block">
+          <div class="pb-label">Outcome</div>
+          <p class="pb-text">Solution deployments across Dev/Test/Production were executed with dependency verification to minimize downtime, alongside production support that triaged incidents by severity for faster resolution.</p>
+        </div>
+        <div class="pb-block">
+          <div class="pb-label">Stack</div>
+          <div class="pb-stack">
+            <span class="stack-chip">Dynamics 365 CE</span><span class="stack-chip">Power Apps</span><span class="stack-chip">Power Automate</span>
+            <span class="stack-chip">Dataverse</span><span class="stack-chip">JavaScript</span><span class="stack-chip">Business Rules</span><span class="stack-chip">Security Roles</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project" id="proj-hartford">
+      <div class="project-head" onclick="toggleProject('proj-hartford')">
+        <div class="ph-left">
+          <span class="project-tag">INSURANCE</span>
+          <div>
+            <div class="project-title">Cognizant — The Hartford Insurance Company</div>
+            <div class="project-role">Dynamics 365 CRM Developer · Jun 2018 – Aug 2022</div>
+          </div>
+        </div>
+        <div class="project-toggle">+</div>
+      </div>
+      <div class="project-body">
+        <div class="pb-block">
+          <div class="pb-label">Problem</div>
+          <p class="pb-text">Claims handling and policy-servicing were largely manual, driving high inbound call volume for routine requests and limited visibility into claims, renewals, and customer-satisfaction trends.</p>
+        </div>
+        <div class="pb-block">
+          <div class="pb-label">What I built</div>
+          <ul class="pb-list">
+            <li>Customized D365 CRM entities, forms, and views for claims and policy-servicing automation</li>
+            <li>A Power Pages customer self-service portal for filing claims and tracking service requests online</li>
+            <li>C# plug-ins across the full execution pipeline for claims/underwriting logic, with structured exception handling and trace logging</li>
+            <li>REST API integrations with external policy administration and claims management systems</li>
+            <li>Power Apps and Power Automate workflows extending mobile access for field agents and adjusters</li>
+            <li>Power BI dashboards tracking claims status, renewals, and customer satisfaction</li>
+            <li>Security roles and business-unit structures for sensitive policyholder data access</li>
+          </ul>
+        </div>
+        <div class="pb-block">
+          <div class="pb-label">Outcome</div>
+          <p class="pb-text">Self-service capabilities reduced inbound call volume for routine servicing requests, while leadership gained direct visibility into operational trends without manual reporting.</p>
+        </div>
+        <div class="pb-block">
+          <div class="pb-label">Stack</div>
+          <div class="pb-stack">
+            <span class="stack-chip">C#</span><span class="stack-chip">.NET</span><span class="stack-chip">Dynamics 365</span><span class="stack-chip">Power Pages</span>
+            <span class="stack-chip">Power Apps</span><span class="stack-chip">Power Automate</span><span class="stack-chip">Power BI</span><span class="stack-chip">SQL Server</span><span class="stack-chip">REST API</span><span class="stack-chip">Azure DevOps</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">Technical Range</div>
+      <div class="section-title">What I work with day to day</div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-cat">
+        <h4>POWER PLATFORM</h4>
+        <p>Power Apps (Model-Driven, Canvas), Power Automate (cloud flows, approvals, child flows), Power Pages, Power BI, Power Virtual Agents</p>
+      </div>
+      <div class="skill-cat">
+        <h4>DATAVERSE</h4>
+        <p>Tables & relationships, business rules, calculated/rollup fields, alternate keys, custom views, security roles, field-level security, business units, solution layering</p>
+      </div>
+      <div class="skill-cat">
+        <h4>PRO-CODE</h4>
+        <p>C# plug-in development (pre/post-images, sync/async), Dataverse SDK, Plugin Registration Tool, JavaScript (FormContext, Xrm.WebApi), .NET</p>
+      </div>
+      <div class="skill-cat">
+        <h4>INTEGRATIONS & DEVOPS</h4>
+        <p>REST APIs, Azure Functions, Azure DevOps CI/CD, environment variables, connection references, SQL Server, FetchXML, GitHub</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">Education & Certifications</div>
+      <div class="section-title">Background</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div>
+        <div class="tl-title">M.S. in Information Systems & Technologies</div>
+        <div class="tl-meta">University of North Texas · Aug 2022 – May 2024</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--amber); box-shadow:0 0 0 1px var(--amber)"></div>
+      <div>
+        <div class="tl-title">Microsoft Certified: Power Platform Developer (PL-400)</div>
+        <div class="tl-meta">Microsoft</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--amber); box-shadow:0 0 0 1px var(--amber)"></div>
+      <div>
+        <div class="tl-title">Microsoft Certified: Power Platform Fundamentals (PL-900)</div>
+        <div class="tl-meta">Microsoft</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="links">
+      <a href="mailto:rupeshchinthala028@gmail.com">Email</a>
+      <a href="tel:+16238007939">+1 (623) 800-7939</a>
+      <a href="https://www.linkedin.com/in/c-rupesh/" target="_blank">LinkedIn</a>
+      <a href="https://github.com/rupeshc-collab" target="_blank">GitHub</a>
+    </div>
+    <div class="copy">© 2026 Rupesh C — Built & deployed via GitHub Pages</div>
+  </div>
+</footer>
+
+<script>
+  function toggleProject(id){
+    var el = document.getElementById(id);
+    var body = el.querySelector('.project-body');
+    var isOpen = el.classList.contains('open');
+    document.querySelectorAll('.project.open').forEach(function(p){
+      if(p.id !== id){ p.classList.remove('open'); p.querySelector('.project-body').style.maxHeight = null; }
+    });
+    if(isOpen){
+      el.classList.remove('open');
+      body.style.maxHeight = null;
+    } else {
+      el.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 'px';
+    }
+  }
+</script>
+
+</body>
+</html>
